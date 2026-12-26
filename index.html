@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en-CA">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Dylan Duan (dd.filmz), filmmaker in Canada</title>
+  <meta name="description" content="Dylan Duan shoots and edits conference films, event recaps and short films in Canada. Scrub through all of them on one timeline.">
+  <meta name="theme-color" content="#D9CBB0">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Dylan Duan, dd.filmz">
+  <meta property="og:description" content="Conference films, event recaps and short films from Canada, in a ring you can spin.">
+  <meta property="og:image" content="media/ascend/poster.jpg">
+  <link rel="icon" href="favicon.ico" sizes="32x32">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <link rel="manifest" href="site.webmanifest">
+  <link rel="preload" href="fonts/gasoek-one.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/familjen-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="skip" href="#films">Skip to the list of films</a>
+
+  <header class="bar" id="bar">
+    <a class="brand" href="#top">dd.filmz</a>
+    <nav aria-label="Sections">
+      <a href="#films">Films</a>
+      <a href="#about">About</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <p class="clock">Vancouver, Canada <time id="clock"></time></p>
+  </header>
+
+  <main>
+    <section class="hero" id="top" aria-label="Film timeline">
+      <div class="scenes" id="scenes" aria-hidden="true"></div>
+
+      <div class="cut" id="cut" aria-hidden="true"></div>
+      <div class="reel" id="reel" role="group" aria-label="Shots from every film. Left and right arrow keys turn the ring."></div>
+      <div class="titles" id="titles" aria-hidden="true"></div>
+
+      <div class="tools" id="tools">
+        <div class="sorter" id="sorter">
+          <button class="sort-btn" id="sortBtn" type="button" aria-expanded="false" aria-controls="sheet">
+            <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M1 3.5h14M4 8h8M6.5 12.5h3"/></svg>
+            <span id="sortLabel">All films</span>
+          </button>
+          <button class="sort-x" id="sortX" type="button" aria-label="Show all films" hidden><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 3l10 10M13 3L3 13"/></svg></button>
+          <div class="sheet" id="sheet" role="group" aria-label="Sort and group the films">
+            <fieldset><legend>Group by</legend><div class="chips" data-set="by"></div></fieldset>
+            <fieldset><legend>Kind of film</legend><div class="chips" data-set="kind"></div></fieldset>
+            <fieldset><legend>What's in the shot</legend><div class="chips" data-set="see"></div></fieldset>
+            <div class="sheet-foot">
+              <button type="button" id="sortClear">Start over</button>
+              <button type="button" class="btn" id="sortDone"></button>
+            </div>
+          </div>
+        </div>
+        <div class="views" id="views" role="group" aria-label="Layout">
+          <button type="button" data-view="ring" aria-pressed="true">Ring</button>
+          <button type="button" data-view="spiral" aria-pressed="false">Spiral</button>
+          <button type="button" data-view="wall" aria-pressed="false">Wall</button>
+          <button type="button" data-view="timeline" aria-pressed="false">Timeline</button>
+        </div>
+      </div>
+      <button class="edge edge-l" id="edgeL" type="button" aria-label="Previous shot"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 2.5L4.5 8l5.5 5.5"/></svg></button>
+      <button class="edge edge-r" id="edgeR" type="button" aria-label="Next shot"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 2.5L11.5 8 6 13.5"/></svg></button>
+      <p class="reel-hint" id="reelHint"></p>
+
+      <h1 class="intro" id="intro">Dylan Duan shoots and edits event films, and the odd short, in Canada.</h1>
+
+      <button class="monitor-hit" id="monitorHit" type="button" aria-label="Play this film with sound"></button>
+
+      <div class="actions" id="actions">
+        <button class="btn" id="playFilm" type="button">Play film</button>
+        <button class="btn btn-quiet" id="pausePreview" type="button">Pause preview</button>
+      </div>
+
+      <div class="deck" id="deck">
+        <canvas id="strip" tabindex="0" role="slider" aria-label="Timeline of all films" aria-valuemin="0"></canvas>
+        <div class="playhead" id="playhead" aria-hidden="true"><span id="time">0:00</span></div>
+        <p class="hint" id="hint">Drag to scrub</p>
+        <div class="controls" id="controls" hidden>
+          <button type="button" id="cPlay">Pause</button>
+          <button type="button" id="cPrev">Previous</button>
+          <button type="button" id="cNext">Next</button>
+          <button type="button" id="cMute">Mute</button>
+          <button type="button" id="cFull">Full screen</button>
+          <button type="button" id="cClose">Close</button>
+        </div>
+      </div>
+      <p class="sr" id="live" aria-live="polite"></p>
+    </section>
+
+    <section class="films" id="films" aria-labelledby="filmsTitle">
+      <h2 id="filmsTitle">All films</h2>
+      <ul id="list"></ul>
+    </section>
+
+    <section class="feature" id="feature" aria-labelledby="featureTitle">
+      <div class="feature-head">
+        <h2 id="featureTitle"></h2>
+        <div>
+          <p id="featureText"></p>
+          <button class="btn" id="featurePlay" type="button">Watch with sound</button>
+          <button class="btn btn-quiet" id="featurePause" type="button">Pause preview</button>
+        </div>
+      </div>
+      <video id="featureVideo" muted loop playsinline preload="none"></video>
+    </section>
+
+    <section class="about" id="about" aria-labelledby="aboutTitle">
+      <h2 id="aboutTitle">About</h2>
+      <div class="about-body">
+        <p class="big">I'm Dylan. Most of what I make is the film that plays at the end of a conference, when the people in the room get to see what they just did.</p>
+        <p>That means shooting on the floor and from the air, then cutting it all down to a few minutes. I also make short films with friends.</p>
+        <h3>Gear I work with</h3>
+        <ul class="gear">
+          <li>Sony A7 IV</li>
+          <li>Canon EOS R5</li>
+          <li>Canon EOS 700D</li>
+          <li>DJI Air 3S drone</li>
+          <li>DJI RS4 gimbal</li>
+          <li>Røde microphone</li>
+          <li>Oakley Meta Vanguard, for point of view</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="contact" id="contact" aria-labelledby="contactTitle">
+      <h2 id="contactTitle">Got an event coming up?</h2>
+      <p>Tell me the date, the place and how long you want the film to be.</p>
+      <p class="reach">
+        <a id="email" href="#"></a>
+        <a id="insta" href="#" target="_blank" rel="noopener">@dd.filmz on Instagram</a>
+      </p>
+      <p class="sign" id="sign" aria-hidden="true">dd.filmz</p>
+      <p class="foot">© 2026 Dylan Duan, Canada</p>
+    </section>
+  </main>
+
+  <noscript><p class="noscript">The timeline needs JavaScript. You can still watch the work at instagram.com/dd.filmz.</p></noscript>
+  <script src="films.js"></script>
+  <script src="media.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
