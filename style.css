@@ -65,7 +65,7 @@ button, a { touch-action: manipulation; }
 .monitor.live video { opacity: 1; transition: opacity .16s linear; }
 .monitor-hit { z-index: 4; }
 
-.intro { position: absolute; z-index: 3; left: var(--gutter); right: var(--gutter); top: calc(var(--head) + 62px); max-width: 22em; font: 500 clamp(15px, 4.2vw, 18px)/1.28 "Familjen Grotesk"; text-wrap: balance; transition: opacity .2s; }
+.intro { position: absolute; z-index: 3; left: var(--gutter); right: var(--gutter); top: calc(var(--head) + 62px); max-width: 22em; font: 500 clamp(15px, 4.2vw, 18px)/1.35 "Familjen Grotesk"; text-wrap: balance; transition: opacity .2s; }
 .cut { position: absolute; z-index: 1; inset: 0 auto 0 0; width: clamp(14px, 1.6vw, 28px); background: var(--ink); visibility: hidden; pointer-events: none; }
 .titles { position: absolute; inset: 0; z-index: 3; pointer-events: none; }
 .info { position: absolute; inset: 0; padding: 0 var(--gutter) calc(var(--foot) + 64px); display: grid; align-content: end; visibility: hidden; transition: opacity .2s; }
@@ -117,7 +117,7 @@ button, a { touch-action: manipulation; }
 .sheet { position: absolute; top: calc(100% + 8px); left: 0; right: 0; max-width: 480px; max-height: calc(100svh - var(--head) - 72px); overflow: auto; overscroll-behavior: contain; padding: 18px 18px 0; background: var(--paper); border: var(--rule) solid var(--ink); transform-origin: 80% 0; opacity: 0; visibility: hidden; transform: translateY(-8px) scale(.97); transition: opacity .12s linear, transform .16s var(--out), visibility 0s .16s; }
 .sheet.open { opacity: 1; visibility: visible; transform: none; transition: opacity .1s linear, transform .22s var(--out), visibility 0s; }
 .sheet fieldset { border: 0; margin: 0 0 20px; padding: 0; min-width: 0; }
-.sheet legend { padding: 0; margin-bottom: 8px; font: 400 19px/1.2 Gasoek; }
+.sheet legend { padding: 0; margin-bottom: 8px; font: 400 19px/1.4 Gasoek; }
 .chips { display: flex; flex-wrap: wrap; gap: 6px; }
 .chips button { height: 44px; padding: 0 14px; font-weight: 600; font-size: 16px; box-shadow: inset 0 0 0 2px var(--ink); transition: background-color .12s linear, color .12s linear; }
 .chips small { font-size: 14px; font-weight: 500; font-variant-numeric: tabular-nums; margin-left: 2px; }
@@ -206,9 +206,9 @@ button, a { touch-action: manipulation; }
 /* About */
 .about { display: grid; gap: 24px; }
 .about-body > p { max-width: 58ch; }
-.about .big { font-size: clamp(22px, 2.3vw, 36px); line-height: 1.28; font-weight: 500; max-width: 27em; text-wrap: pretty; }
+.about .big { font-size: clamp(22px, 2.3vw, 36px); line-height: 1.35; font-weight: 500; max-width: 27em; text-wrap: pretty; }
 .about .big + p { margin-top: 24px; }
-.about h3 { margin-top: 48px; font: 400 22px/1.2 Gasoek; }
+.about h3 { margin-top: 48px; font: 400 22px/1.4 Gasoek; }
 .gear { margin-top: 14px; columns: 15ch 2; column-gap: 24px; max-width: 58ch; }
 .gear li { break-inside: avoid; padding: 4px 0; }
 
