@@ -1,1 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><path fill="#000000" d="M0 0h32v32H0z"/><path fill="#D9CBB0" fill-rule="evenodd" d="M20 4h8v24H4V10h16zM10 12v14l11-7z"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
+  <!-- Dylan Duan, film: one D shared by the three portfolios; the counter is a play mark. Edges on 8-unit steps (1px at 16). -->
+  <rect width="128" height="128" rx="28" fill="#000000"/>
+  <path fill="#d9cbb0" fill-rule="evenodd" d="M24 24H64C88 24 104 40 104 64S88 104 64 104H24ZM48 40L84 64L48 88Z"/>
+</svg>
